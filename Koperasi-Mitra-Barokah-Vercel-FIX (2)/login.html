@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Login — Koperasi Mitra Barokah</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7f5;color:#173227;font-family:"DM Sans",sans-serif}.wrap{min-height:100vh;display:grid;grid-template-columns:1.1fr .9fr}.hero{background:linear-gradient(145deg,#075b31,#0a7b41);color:#fff;padding:7vw;display:flex;flex-direction:column;justify-content:center}.hero .mark{width:72px;height:72px;background:#fff;border-radius:18px;padding:5px;object-fit:contain;margin-bottom:28px}.hero h1{font:800 42px "Plus Jakarta Sans";letter-spacing:-.04em;margin:0 0 13px}.hero p{color:#cde5d5;max-width:470px;line-height:1.7;font-size:14px}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}.chip{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.15);padding:8px 10px;border-radius:99px;font-size:10px}.box{display:flex;align-items:center;justify-content:center;padding:30px}.card{width:min(440px,100%);background:#fff;border:1px solid #e0e9e3;border-radius:20px;padding:34px;box-shadow:0 18px 50px rgba(24,60,40,.09)}.card h2{font:800 25px "Plus Jakarta Sans";margin:0 0 7px}.sub{font-size:11px;color:#7c8982;margin-bottom:25px}.field{margin-bottom:15px}.field label{display:block;font-size:10px;font-weight:800;margin-bottom:7px}.field input,.field select{width:100%;height:45px;border:1px solid #dce6e0;border-radius:9px;padding:0 12px;outline:none;font-size:11px}.field input:focus,.field select:focus{border-color:#0a7840;box-shadow:0 0 0 3px #e9f5ee}.login{width:100%;height:46px;border:0;border-radius:9px;background:#075b31;color:#fff;font-weight:800;cursor:pointer;margin-top:5px}.login:hover{background:#064c2a}.demo{margin-top:22px;padding:13px;background:#f5f8f6;border-radius:10px}.demo b{font-size:10px}.demo p{font-size:9px;color:#7d8882;line-height:1.7;margin:7px 0 0}.err{display:none;color:#a34d42;background:#fbeeed;padding:9px;border-radius:8px;font-size:9px;margin-bottom:12px}.err.show{display:block}.note{font-size:9px;color:#9aa49f;text-align:center;margin-top:18px}@media(max-width:800px){.wrap{grid-template-columns:1fr}.hero{padding:35px 25px}.hero h1{font-size:31px}.box{padding:22px 15px}.card{padding:25px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<section class="hero">
+<img class="mark" src="public/logo.svg" alt="Logo Mitra Barokah">
+<h1>Portal Koperasi<br>Mitra Barokah</h1>
+<p>Satu sistem untuk mengelola simpan pinjam, retail, transaksi, persediaan, dan kontrol operasional sesuai kewenangan setiap pengguna.</p>
+<div class="chips"><span class="chip">Simpan Pinjam</span><span class="chip">Retail</span><span class="chip">Persediaan</span><span class="chip">Kontrol Berjenjang</span></div>
+</section>
+<section class="box"><div class="card">
+<h2>Masuk ke Sistem</h2><div class="sub">Gunakan akun sesuai jabatan Anda.</div>
+<div class="err" id="err"></div>
+<form id="form">
+<div class="field"><label>Username</label><input id="username" autocomplete="username" placeholder="Masukkan username" required></div>
+<div class="field"><label>Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Masukkan password" required></div>
+<button class="login">Masuk</button>
+</form>
+<div class="demo"><b>Akun demo untuk pengujian</b><p>
+Manager: <b>manager</b> / <b>manager123</b><br>
+Admin: <b>admin</b> / <b>admin123</b><br>
+Kasir: <b>kasir</b> / <b>kasir123</b><br>
+Pengawas: <b>pengawas</b> / <b>pengawas123</b><br>
+Kepala Unit Usaha: <b>unitusaha</b> / <b>unit123</b>
+</p></div>
+<div class="note">Demo frontend • Untuk produksi, autentikasi wajib dipindahkan ke backend.</div>
+</div></section>
+</div>
+<script>
+const accounts={
+ manager:{password:"manager123",role:"manager",name:"Manager"},
+ admin:{password:"admin123",role:"admin",name:"Admin"},
+ kasir:{password:"kasir123",role:"kasir",name:"Kasir"},
+ pengawas:{password:"pengawas123",role:"pengawas",name:"Pengawas"},
+ unitusaha:{password:"unit123",role:"unitusaha",name:"Kepala Unit Usaha"}
+};
+document.getElementById("form").addEventListener("submit",e=>{
+ e.preventDefault();
+ const u=document.getElementById("username").value.trim().toLowerCase(), p=document.getElementById("password").value;
+ const a=accounts[u], err=document.getElementById("err");
+ if(!a || a.password!==p){err.textContent="Username atau password tidak sesuai.";err.classList.add("show");return}
+ localStorage.setItem("mb_session",JSON.stringify({username:u,role:a.role,name:a.name}));
+ location.href="index.html";
+});
+</script>
+</body>
+</html>

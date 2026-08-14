@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Login Anggota — Koperasi Mitra Barokah</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7f5;color:#173227;font-family:Arial,sans-serif}.wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:25px}.card{width:min(420px,100%);background:white;border:1px solid #dfe8e2;border-radius:20px;padding:34px;box-shadow:0 18px 50px #17322712}.logo{width:70px;height:70px;object-fit:contain;display:block;margin:0 auto 18px}.brand{text-align:center;color:#075b31;font-size:12px;font-weight:bold}.h{text-align:center;font-size:25px;font-weight:800;margin:8px 0}.sub{text-align:center;color:#7b8780;font-size:11px;line-height:1.6;margin-bottom:25px}.field{margin-bottom:14px}.field label{display:block;font-size:10px;font-weight:700;margin-bottom:7px}.field input{width:100%;height:45px;border:1px solid #d8e3dc;border-radius:9px;padding:0 12px}.btn{width:100%;height:46px;background:#075b31;color:white;border:0;border-radius:9px;font-weight:bold;cursor:pointer}.link{display:block;text-align:center;margin-top:17px;color:#075b31;text-decoration:none;font-size:10px}.demo{background:#f5f8f6;border-radius:10px;padding:12px;margin-top:20px;font-size:9px;color:#6d7972;line-height:1.7}.err{display:none;background:#fff0ee;color:#9a463d;padding:9px;border-radius:8px;font-size:9px;margin-bottom:12px}.err.show{display:block}
+</style>
+</head>
+<body><div class="wrap"><div class="card">
+<img src="public/logo.svg" class="logo" alt="Mitra Barokah">
+<div class="brand">KOPERASI MITRA BAROKAH</div>
+<div class="h">Portal Anggota</div>
+<div class="sub">Akses informasi simpanan, pinjaman, angsuran dan transaksi Anda secara aman.</div>
+<div id="err" class="err"></div>
+<form id="form">
+<div class="field"><label>NOMOR ANGGOTA / USERNAME</label><input id="username" placeholder="Contoh: MB001245" required></div>
+<div class="field"><label>PASSWORD</label><input id="password" type="password" placeholder="Masukkan password" required></div>
+<button class="btn">Masuk sebagai Anggota</button>
+</form>
+<a class="link" href="login.html">Login Pengelola / Karyawan</a>
+<div class="demo"><b>Akun demo:</b><br>Nomor Anggota: <b>MB001245</b><br>Password: <b>anggota123</b></div>
+</div></div>
+<script>
+const members={MB001245:{password:"anggota123",name:"Ahmad Santoso",memberNo:"MB001245"}};
+document.getElementById("form").addEventListener("submit",e=>{
+ e.preventDefault();
+ const u=document.getElementById("username").value.trim().toUpperCase(),p=document.getElementById("password").value;
+ const m=members[u],err=document.getElementById("err");
+ if(!m||m.password!==p){err.textContent="Nomor anggota atau password salah.";err.classList.add("show");return}
+ localStorage.setItem("mb_member_session",JSON.stringify({memberNo:m.memberNo,name:m.name,role:"member"}));
+ location.href="anggota-dashboard.html";
+});
+</script>
+</body></html>

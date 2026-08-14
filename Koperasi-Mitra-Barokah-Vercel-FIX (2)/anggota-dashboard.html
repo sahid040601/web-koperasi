@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portal Anggota — Mitra Barokah</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7f5;color:#173227;font-family:Arial,sans-serif}.top{height:68px;background:white;border-bottom:1px solid #e1e9e4;display:flex;align-items:center;justify-content:space-between;padding:0 5%;position:sticky;top:0}.brand{font-weight:800;color:#075b31}.logout{border:1px solid #d8e3dc;background:white;padding:9px 13px;border-radius:8px;font-size:10px;cursor:pointer}.main{max-width:1100px;margin:auto;padding:30px 20px}.hello{margin-bottom:25px}.eyebrow{font-size:9px;color:#0a7840;font-weight:bold;letter-spacing:.15em}.hello h1{margin:7px 0;font-size:27px}.hello p{font-size:11px;color:#7a8780}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.card{background:white;border:1px solid #e0e8e3;border-radius:14px;padding:20px}.label{font-size:9px;color:#7a8780}.value{font-size:20px;font-weight:800;margin:8px 0;color:#075b31}.small{font-size:9px;color:#88948e}.section{margin-top:18px}.section h2{font-size:15px}.table{width:100%;border-collapse:collapse;background:white;border:1px solid #e0e8e3;border-radius:14px;overflow:hidden;font-size:10px}.table th,.table td{padding:13px;border-bottom:1px solid #edf1ee;text-align:left}.badge{padding:5px 8px;border-radius:99px;background:#e8f6ed;color:#13723d;font-size:8px}.info{display:grid;grid-template-columns:1fr 1fr;gap:14px}.notice{background:#075b31;color:white;border-radius:14px;padding:20px;font-size:11px;line-height:1.6}.link{color:#075b31;text-decoration:none;font-weight:bold;font-size:10px}@media(max-width:700px){.grid{grid-template-columns:1fr 1fr}.info{grid-template-columns:1fr}}
+</style></head>
+<body>
+<div class="top"><div class="brand">MITRA BAROKAH • PORTAL ANGGOTA</div><button class="logout" onclick="logout()">Keluar</button></div>
+<main class="main">
+<div class="hello"><span class="eyebrow">DASHBOARD ANGGOTA</span><h1>Selamat datang, <span id="name">Anggota</span></h1><p>Nomor Anggota: <b id="no"></b></p></div>
+<div class="grid">
+<div class="card"><div class="label">TOTAL SIMPANAN</div><div class="value">Rp 12.850.000</div><div class="small">Pokok + wajib + sukarela</div></div>
+<div class="card"><div class="label">SISA PINJAMAN</div><div class="value">Rp 7.500.000</div><div class="small">Pinjaman aktif</div></div>
+<div class="card"><div class="label">ANGSURAN BERIKUTNYA</div><div class="value">Rp 850.000</div><div class="small">Jatuh tempo 10 Sep 2026</div></div>
+<div class="card"><div class="label">STATUS</div><div class="value">Aktif</div><div class="small">Anggota Koperasi Mitra Barokah</div></div>
+</div>
+<div class="section"><h2>Ringkasan Simpanan</h2><table class="table"><thead><tr><th>Jenis</th><th>Saldo</th><th>Status</th></tr></thead><tbody>
+<tr><td>Simpanan Pokok</td><td>Rp 1.000.000</td><td><span class="badge">Aktif</span></td></tr>
+<tr><td>Simpanan Wajib</td><td>Rp 4.850.000</td><td><span class="badge">Aktif</span></td></tr>
+<tr><td>Simpanan Sukarela</td><td>Rp 7.000.000</td><td><span class="badge">Aktif</span></td></tr>
+</tbody></table></div>
+<div class="section"><h2>Pinjaman & Angsuran</h2><table class="table"><thead><tr><th>No. Pinjaman</th><th>Plafon</th><th>Sisa</th><th>Angsuran</th><th>Status</th></tr></thead><tbody>
+<tr><td>PLJ-2026-00125</td><td>Rp 12.000.000</td><td>Rp 7.500.000</td><td>Rp 850.000/bln</td><td><span class="badge">Berjalan</span></td></tr>
+</tbody></table></div>
+<div class="section info"><div class="notice"><b>Alamat Koperasi</b><br>Kp. Cijeruk RT/RW 09/03, Ds. Cijeruk, Kec. Mekar Baru, Kab. Tangerang, Banten 15550</div><div class="card"><div class="label">LAYANAN</div><p style="font-size:10px;line-height:1.7">Untuk pengajuan pinjaman, perubahan data atau bantuan, silakan hubungi petugas Koperasi Mitra Barokah.</p><a class="link" href="mailto:admin@mitrabarokah.local">Hubungi Pengelola →</a></div></div>
+</main>
+<script>
+const s=JSON.parse(localStorage.getItem("mb_member_session")||"null");if(!s)location.href="login-anggota.html";
+document.getElementById("name").textContent=s?.name||"Anggota";document.getElementById("no").textContent=s?.memberNo||"";
+function logout(){localStorage.removeItem("mb_member_session");location.href="login-anggota.html"}
+</script></body></html>
