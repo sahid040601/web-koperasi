@@ -1,0 +1,29 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/Koperasi-Mitra-Barokah-Vercel-FIX%20(2)/login.html"
+    },
+    {
+      "source": "/login.html",
+      "destination": "/Koperasi-Mitra-Barokah-Vercel-FIX%20(2)/login.html"
+    },
+    {
+      "source": "/index.html",
+      "destination": "/Koperasi-Mitra-Barokah-Vercel-FIX%20(2)/index.html"
+    },
+    {
+      "source": "/styles.css",
+      "destination": "/Koperasi-Mitra-Barokah-Vercel-FIX%20(2)/styles.css"
+    },
+    {
+      "source": "/script.js",
+      "destination": "/Koperasi-Mitra-Barokah-Vercel-FIX%20(2)/script.js"
+    },
+    {
+      "source": "/public/:path*",
+      "destination": "/Koperasi-Mitra-Barokah-Vercel-FIX%20(2)/public/:path*"
+    }
+  ]
+}
